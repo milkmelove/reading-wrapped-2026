@@ -231,7 +231,7 @@ window.WRAPPED_DATA = {
       "title": "Cutthroat",
       "author": "Octavia Grant",
       "date": "2026-09-07",
-      "cover": null
+      "cover": "cutthroat.jpg"
     }
   ],
   "firstFinish": {
