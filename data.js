@@ -153,13 +153,13 @@ window.WRAPPED_DATA = {
       "title": "Guess Again",
       "author": "Charlie Donlea",
       "date": "2026-01-20",
-      "cover": null
+      "cover": "guess-again.jpg"
     },
     {
       "title": "Reel",
       "author": "Kennedy Ryan",
       "date": "2026-02-03",
-      "cover": null
+      "cover": "reel.jpg"
     },
     {
       "title": "My Husband's Wife",
@@ -171,19 +171,19 @@ window.WRAPPED_DATA = {
       "title": "The Good Samaritan",
       "author": "John Marrs",
       "date": "2026-02-16",
-      "cover": null
+      "cover": "the-good-samaritan.jpg"
     },
     {
       "title": "Dead in the Water",
       "author": "John Marrs",
       "date": "2026-02-17",
-      "cover": null
+      "cover": "dead-in-the-water.jpg"
     },
     {
       "title": "Red City",
       "author": "Marie Lu",
       "date": "2026-03-09",
-      "cover": null
+      "cover": "red-city.jpg"
     },
     {
       "title": "Project Hail Mary",
@@ -195,13 +195,13 @@ window.WRAPPED_DATA = {
       "title": "The Night We Met",
       "author": "Abby Jimenez",
       "date": "2026-03-16",
-      "cover": null
+      "cover": "the-night-we-met.jpg"
     },
     {
       "title": "Moth to a Flame",
       "author": "Ashley Antoinette",
       "date": "2026-04-02",
-      "cover": null
+      "cover": "moth-to-a-flame.jpg"
     },
     {
       "title": "Ethic",
@@ -219,7 +219,7 @@ window.WRAPPED_DATA = {
       "title": "A Parade of Horribles",
       "author": "Matt Dinniman",
       "date": "2026-05-15",
-      "cover": null
+      "cover": "a-parade-of-horribles.jpg"
     },
     {
       "title": "In Her Own League",
@@ -258,7 +258,7 @@ window.WRAPPED_DATA = {
     {
       "title": "The Wolves of War",
       "pct": 0,
-      "cover": null,
+      "cover": "the-wolves-of-war.jpg",
       "note": "Just started"
     }
   ],

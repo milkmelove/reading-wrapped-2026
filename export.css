@@ -1,0 +1,137 @@
+/* ---------- Instagram export stage (off-screen, exact pixel sizes) ---------- */
+.export-stage {
+  position: fixed;
+  left: -12000px;
+  top: 0;
+  z-index: 1;
+  width: 1080px;
+  height: 1350px;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 90px 44px;
+  overflow: hidden;
+  font-family: 'Archivo', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #fff;
+  text-align: left;
+}
+.export-stage.fmt-story { height: 1920px; padding: 84px 90px 72px; }
+
+.export-stage .ex-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.export-stage .ex-head .mark { color: #ff5a4e; }
+.export-stage .ex-head .handle { letter-spacing: .06em; opacity: .9; }
+.export-stage .ex-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 30px 0;
+}
+.export-stage .inner {
+  min-height: 0;
+  flex: 1;
+  justify-content: center;
+}
+.export-stage .ex-foot {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+.export-stage .ex-foot .dot { color: #ff5a4e; }
+.export-stage.c-yellow { color: #111; }
+.export-stage.c-yellow .ex-head .mark,
+.export-stage.c-yellow .ex-foot .dot { color: #dc2626; }
+
+/* hide in-app chrome inside exports */
+.export-stage .foot-hint,
+.export-stage .btn { display: none !important; }
+
+/* scaled-up type for 1080px-wide exports */
+.export-stage .eyebrow { font-size: 30px; margin-bottom: 34px; }
+.export-stage .mega { font-size: 168px; }
+.export-stage .tagline { margin-top: 40px; font-size: 54px; }
+.export-stage .huge { font-size: 300px; }
+.export-stage .huge .star { font-size: .42em; }
+.export-stage .title { font-size: 96px; margin-bottom: 30px; }
+.export-stage .bigline { font-size: 58px; margin-top: 26px; }
+.export-stage .bigline.small { font-size: 50px; }
+.export-stage .sub { margin-top: 30px; font-size: 36px; max-width: none; line-height: 1.5; }
+.export-stage .sub.small { font-size: 32px; }
+.export-stage .signoff { margin-top: 40px; font-size: 48px; }
+
+.export-stage .buckets { margin-top: 40px; gap: 26px; }
+.export-stage .bucket { grid-template-columns: 230px 1fr 80px; gap: 24px; font-size: 32px; }
+.export-stage .bucket .bar { height: 34px; border-radius: 17px; }
+.export-stage .bucket .bar i { border-radius: 17px; }
+
+.export-stage .shelf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 20px; }
+.export-stage .tile { border-radius: 12px; }
+.export-stage .tile.ph { padding: 12px; }
+.export-stage .tile.ph .t { font-size: 20px; }
+.export-stage .tile.ph .a { font-size: 16px; }
+.export-stage .tile.ph .s { font-size: 18px; }
+
+.export-stage .months { height: 320px; margin-top: 44px; gap: 14px; }
+.export-stage .month { gap: 12px; }
+.export-stage .month .bar { border-radius: 8px 8px 0 0; }
+.export-stage .month .n { font-size: 28px; }
+.export-stage .month .lbl { font-size: 24px; }
+
+.export-stage .ethic-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 18px; }
+.export-stage .ethic-book { border-radius: 12px; }
+.export-stage .ethic-book .r { left: 8px; bottom: 8px; font-size: 20px; padding: 4px 10px; border-radius: 20px; }
+.export-stage .ethic-book .no { top: 8px; left: 8px; font-size: 19px; padding: 4px 10px; border-radius: 20px; }
+.export-stage .quote { margin-top: 36px; font-size: 44px; border-left-width: 8px; padding-left: 28px; }
+
+.export-stage .authors { margin-top: 36px; gap: 24px; }
+.export-stage .author-row { font-size: 40px; padding-bottom: 18px; }
+
+.export-stage .quotes { gap: 22px; margin-top: 16px; }
+.export-stage .q { border-radius: 24px; padding: 28px 32px; }
+.export-stage .q .txt { font-size: 46px; }
+.export-stage .q .src { margin-top: 14px; font-size: 28px; }
+
+.export-stage .current { gap: 22px; margin-top: 18px; }
+.export-stage .cur { gap: 24px; border-radius: 22px; padding: 20px; }
+.export-stage .cur img { width: 120px; height: 180px; border-radius: 12px; }
+.export-stage .cur .ph-mini { width: 120px; height: 180px; border-radius: 12px; font-size: 56px; }
+.export-stage .cur .t { font-size: 36px; }
+.export-stage .cur .note { font-size: 28px; margin-top: 6px; }
+.export-stage .cur .track { height: 18px; border-radius: 9px; margin-top: 18px; }
+.export-stage .cur .track i { border-radius: 9px; }
+.export-stage .cur .pct { font-size: 38px; }
+
+.export-stage .dnf-row { gap: 26px; margin-top: 18px; }
+.export-stage .dnf-book { border-radius: 18px; }
+.export-stage .dnf-book .x { top: 18px; right: 18px; width: 64px; height: 64px; font-size: 36px; }
+.export-stage .dnf-book .cap { padding: 60px 24px 20px; font-size: 32px; }
+
+/* story format: same width, taller — breathe a little more */
+.fmt-story .huge { font-size: 300px; }
+.fmt-story .title { font-size: 118px; }
+.fmt-story .bigline { font-size: 64px; }
+.fmt-story .sub { font-size: 40px; }
+.fmt-story .tagline { font-size: 60px; }
+.fmt-story .ex-head { font-size: 30px; }
+.fmt-story .ex-foot { font-size: 34px; }
+.fmt-story .shelf { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.fmt-story .tile.ph { padding: 18px; }
+.fmt-story .tile.ph .t { font-size: 27px; }
+.fmt-story .tile.ph .a { font-size: 22px; }
+.fmt-story .tile.ph .s { font-size: 24px; }
+.fmt-story .ethic-row { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fmt-story .ethic-book .r { left: 12px; bottom: 12px; font-size: 28px; padding: 6px 16px; }
+.fmt-story .ethic-book .no { top: 12px; left: 12px; font-size: 26px; padding: 6px 16px; }
+.fmt-story .months { height: 380px; }
+.fmt-story .q .txt { font-size: 58px; }
+.fmt-story .quote { font-size: 48px; }

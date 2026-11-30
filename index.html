@@ -9,9 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Archivo+Black&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<link rel="stylesheet" href="export.css">
+<script src="vendor/html2canvas.min.js" defer></script>
 <script src="data.js" defer></script>
 <script src="app.js" defer></script>
+<script src="export.js" defer></script>
 </head>
 <body>
 <div id="stage">
@@ -156,7 +158,11 @@
 
   <button id="prevBtn" class="navbtn prev" type="button" aria-label="Previous card">‹</button>
   <button id="nextBtn" class="navbtn next" type="button" aria-label="Next card">›</button>
-  <button id="saveBtn" class="savebtn" type="button">↓ Save this card</button>
+  <div class="exportbar">
+    <button id="saveBtn" class="savebtn" type="button">↓ Save card</button>
+    <button id="postBtn" class="savebtn" type="button">Post 4:5</button>
+    <button id="storyBtn" class="savebtn" type="button">Story 9:16</button>
+  </div>
   <div id="toast" class="toast"></div>
   <div id="counter" class="counter">1 / 12</div>
 </div>
