@@ -183,19 +183,37 @@
   /* Shared by app.js: the plain "Save card" button uses the same route. */
   window.saveWrappedImage = saveImage;
 
+  /* Exports are pre-rendered static PNGs (exports/card-NN-post.png and
+     card-NN-story.png) — built once with tools/prerender-exports.py.
+     The old path rendered each card live with html2canvas, and that render
+     hangs forever on iPhone Safari (toast shows, nothing ever follows, no
+     error): it works on desktop Chromium but stalls on iOS WebKit, in
+     Safari and in-app browsers alike. Serving a finished file cannot hang. */
   function doExport(fmtKey) {
-    if (typeof html2canvas === 'undefined') {
-      showToast('Image tool didn\u2019t load \u2014 screenshot it instead.');
-      return;
-    }
-    var fmt = FORMATS[fmtKey];
+    var fmt = FORMATS[fmtKey] || FORMATS.post;
+    var key = (fmtKey in FORMATS) ? fmtKey : 'post';
     var card = activeCard();
     var n = parseInt(card.getAttribute('data-card') || '1', 10);
-    showToast('Making your ' + fmt.label + ' card\u2026');
-    renderExport(n, fmtKey).then(function (canvas) {
-      saveImage(canvas, 'vic-reads-wrapped-2026-card-' + n + '-' + fmt.suffix + '.png');
+    var num = ('0' + n).slice(-2);
+    var url = 'exports/card-' + num + '-' + key + '.png';
+    var filename = 'vic-reads-wrapped-2026-card-' + n + '-' + fmt.suffix + '.png';
+    fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('export missing');
+      return res.blob();
+    }).then(function (blob) {
+      var file = new File([blob], filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).then(function () {
+          showToast('Shared \u2014 tap Save Image to put it in Photos.');
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return; /* user dismissed the sheet */
+          showImageViewer(url, filename, file);
+        });
+      } else {
+        showImageViewer(url, filename, file);
+      }
     }).catch(function () {
-      showToast('Couldn\u2019t save \u2014 screenshot it instead.');
+      showToast('Couldn\u2019t load the card \u2014 screenshot it instead.');
     });
   }
 
