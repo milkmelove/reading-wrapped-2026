@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vic Reads — 2026 Wrapped</title>
+<meta name="description" content="Vic's year in books, 2026. 70 books. One honest average.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="stage">
+  <div id="progress"></div>
+
+  <!-- 1 INTRO -->
+  <section class="card c-intro active" data-card="1">
+    <div class="inner">
+      <p class="eyebrow light">VIC READS &nbsp;•&nbsp; @.vicreads</p>
+      <h1 class="mega">2026<br><span class="red">WRAPPED</span></h1>
+      <p class="tagline">Your year in books.<br>No skips. No mercy.</p>
+      <p class="foot-hint">Tap to start &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 2 TOTAL BOOKS -->
+  <section class="card c-blue" data-card="2">
+    <div class="inner">
+      <p class="eyebrow">THE NUMBER</p>
+      <h2 class="huge">70</h2>
+      <p class="bigline">books finished<br>in 2026.</p>
+      <p class="sub">149 all time. First one down January 4 (<i>Atmosphere</i>). Latest one November 4 (<i>Warm Bodies</i>).</p>
+      <p class="foot-hint">Tap for the honest average &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 3 AVERAGE -->
+  <section class="card c-purple" data-card="3">
+    <div class="inner">
+      <p class="eyebrow">THE HONEST AVERAGE</p>
+      <h2 class="huge">4.13<span class="star">★</span></h2>
+      <p class="bigline">You don't hand out<br>5s easy.</p>
+      <div id="buckets" class="buckets"></div>
+      <p class="sub">69 books rated. One left unrated (<i>Starter Villain</i>) — and it stays unrated. No free points here.</p>
+      <p class="foot-hint">Tap to see the top shelf &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 4 FIVE-STAR SHELF -->
+  <section class="card c-gold" data-card="4">
+    <div class="inner">
+      <p class="eyebrow">THE FIVE-STAR SHELF</p>
+      <h2 class="title">Every book that<br>earned the top mark.</h2>
+      <div id="shelf" class="shelf"></div>
+      <p class="sub small">14 books hit 5 stars in 2026. 52 all time.</p>
+      <p class="foot-hint">Tap for your best month &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 5 MONTHS -->
+  <section class="card c-green" data-card="5">
+    <div class="inner">
+      <p class="eyebrow">THE YEAR, MONTH BY MONTH</p>
+      <h2 class="title">March hit different.</h2>
+      <p class="bigline small">Best month: <b>March</b> — 4.37 average across 13 books.<br>Busiest month: <b>April</b> — 15 books.</p>
+      <div id="months" class="months"></div>
+      <p class="sub">August and October: zero finishes. The man was busy.</p>
+      <p class="foot-hint">Tap for the series that took over &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 6 ETHIC -->
+  <section class="card c-crimson" data-card="6">
+    <div class="inner">
+      <p class="eyebrow">THE SERIES THAT TOOK OVER</p>
+      <h2 class="title">ETHIC.</h2>
+      <p class="bigline small">Six books. One spring.<br>Series average: <b>4.21</b>.</p>
+      <div id="ethicRow" class="ethic-row"></div>
+      <blockquote id="ethicQuote" class="quote"></blockquote>
+      <p class="sub small">Book 1 got the only 6-star review of the year. "SIX FUCKING STARS. HOLY"</p>
+      <p class="foot-hint">Tap for your most-read author &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 7 TOP AUTHOR -->
+  <section class="card c-pink" data-card="7">
+    <div class="inner">
+      <p class="eyebrow">MOST-READ AUTHOR</p>
+      <h2 class="title">Ashley<br>Antoinette.</h2>
+      <p class="bigline"><b>14 books</b> in 2026.</p>
+      <p class="sub">She took over your whole spring. Nobody else came close.</p>
+      <div id="authors" class="authors"></div>
+      <p class="foot-hint">Tap for your own words &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 8 QUOTES -->
+  <section class="card c-yellow" data-card="8">
+    <div class="inner">
+      <p class="eyebrow dark">IN YOUR OWN WORDS</p>
+      <h2 class="title dark">The reviews<br>say it all.</h2>
+      <div id="quotes" class="quotes"></div>
+      <p class="sub dark small">Real lines from your real reviews. Verdict first, always.</p>
+      <p class="foot-hint dark">Tap to see what's still open &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 9 CURRENTLY READING -->
+  <section class="card c-teal" data-card="9">
+    <div class="inner">
+      <p class="eyebrow">RIGHT NOW</p>
+      <h2 class="title">Still on the nightstand.</h2>
+      <div id="current" class="current"></div>
+      <p class="sub">Ironbound at 68%. Five Survive at 26%. The Wolves of War just started.</p>
+      <p class="foot-hint">Tap for the never-ending list &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 10 TBR -->
+  <section class="card c-orange" data-card="10">
+    <div class="inner">
+      <p class="eyebrow">THE LIST NEVER ENDS</p>
+      <h2 class="huge">374</h2>
+      <p class="bigline">books waiting<br>on the TBR.</p>
+      <p class="sub">357 different titles. At 70 a year, that's five more years of reading — and the list keeps growing.</p>
+      <p class="foot-hint">Tap for the ones that didn't make it &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 11 DNF -->
+  <section class="card c-slate" data-card="11">
+    <div class="inner">
+      <p class="eyebrow">THE ONES THAT DIDN'T MAKE IT</p>
+      <h2 class="title">Two books<br>got dropped.</h2>
+      <div id="dnfRow" class="dnf-row"></div>
+      <p class="sub">The Troop. The Hacienda. Life's too short for a book that isn't working.</p>
+      <p class="foot-hint">Tap for the final verdict &nbsp;→</p>
+    </div>
+  </section>
+
+  <!-- 12 VERDICT -->
+  <section class="card c-final" data-card="12">
+    <div class="inner">
+      <p class="eyebrow light">YOUR YEAR IN ONE LINE</p>
+      <h2 class="title">Thrillers, hood classics, and one series that took over the whole spring.</h2>
+      <p class="bigline">70 books. No skips.<br>2027, you're on notice.</p>
+      <p class="signoff">— It is your boy, Vic</p>
+      <button id="replay" class="btn" type="button">↺ &nbsp;Run it back</button>
+      <p class="foot-hint">That's the year. See you in 2027.</p>
+    </div>
+  </section>
+
+  <button id="prevBtn" class="navbtn prev" type="button" aria-label="Previous card">‹</button>
+  <button id="nextBtn" class="navbtn next" type="button" aria-label="Next card">›</button>
+  <button id="saveBtn" class="savebtn" type="button">↓ Save this card</button>
+  <div id="toast" class="toast"></div>
+  <div id="counter" class="counter">1 / 12</div>
+</div>
+</body>
+</html>
