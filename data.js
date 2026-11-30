@@ -5,7 +5,7 @@ window.WRAPPED_DATA = {
   "avgRating": 4.16,
   "ratingSum": 178.75,
   "fiveStarAllTime": 45,
-  "allTimeFinished": 120,
+  "allTimeFinished": 119,
   "tbr": 354,
   "tbrUnique": 354,
   "dnf": [
