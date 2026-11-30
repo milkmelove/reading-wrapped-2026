@@ -94,33 +94,89 @@
     });
   }
 
-  /* Saves a rendered canvas as a PNG. On iPhone/iPad the share sheet is
-     the only route that lands the image in Photos: navigator.share with
-     a File opens the sheet, and "Save Image" writes straight to Photos.
-     Desktop and Android fall back to a plain download. */
-  function saveImage(canvas, filename) {
-    function legacyDownload() {
+  /* Full-screen viewer fallback: shows the rendered PNG so the user can
+     long-press it and tap "Save to Photos". This is the only route that
+     works everywhere on iPhone — in-app browsers silently swallow
+     <a download> clicks, so the old download fallback claimed "Card saved"
+     while saving nothing. */
+  var viewer = null;
+  function closeViewer() {
+    if (viewer && viewer.parentNode) viewer.parentNode.removeChild(viewer);
+    viewer = null;
+  }
+  function showImageViewer(dataUrl, filename, file) {
+    closeViewer();
+    viewer = document.createElement('div');
+    viewer.id = 'wrappedViewer';
+    viewer.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(10,10,14,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;';
+    var hint = document.createElement('p');
+    hint.textContent = 'Long-press the image, then tap Save to Photos.';
+    hint.style.cssText = 'color:#fff;font:600 17px/1.4 -apple-system,Helvetica,Arial,sans-serif;text-align:center;margin:0 0 14px;';
+    var img = document.createElement('img');
+    img.src = dataUrl;
+    img.alt = filename;
+    img.style.cssText = 'max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:10px;';
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;';
+    function mkBtn(label, fn) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.style.cssText = 'font:700 16px -apple-system,Helvetica,Arial,sans-serif;color:#111;background:#fff;border:0;border-radius:999px;padding:12px 20px;';
+      b.addEventListener('click', function (e) { e.stopPropagation(); fn(); });
+      return b;
+    }
+    row.appendChild(mkBtn('Share\u2026', function () {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).catch(function () {});
+      } else {
+        showToast('Share isn\u2019t available here \u2014 long-press the image instead.');
+      }
+    }));
+    row.appendChild(mkBtn('Download', function () {
       var a = document.createElement('a');
       a.download = filename;
-      a.href = canvas.toDataURL('image/png');
+      a.href = dataUrl;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('Card saved. Post it.');
+    }));
+    row.appendChild(mkBtn('Done', closeViewer));
+    viewer.appendChild(hint);
+    viewer.appendChild(img);
+    viewer.appendChild(row);
+    viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
+    document.body.appendChild(viewer);
+  }
+
+  /* Saves a rendered canvas as a PNG. On iPhone/iPad the share sheet is
+     the first route that lands the image in Photos: navigator.share with
+     a File opens the sheet, and "Save Image" writes straight to Photos.
+     When sharing isn't available (in-app browsers) or fails, the image
+     opens full-screen instead — long-press it and tap Save to Photos. */
+  function saveImage(canvas, filename) {
+    var pendingFile = null;
+    function showFallback() {
+      try {
+        showImageViewer(canvas.toDataURL('image/png'), filename, pendingFile);
+      } catch (e) {
+        showToast('Couldn\u2019t save \u2014 screenshot it instead.');
+      }
     }
-    if (!canvas.toBlob) { legacyDownload(); return; }
+    if (!canvas.toBlob) { showFallback(); return; }
     canvas.toBlob(function (blob) {
-      if (!blob) { legacyDownload(); return; }
+      if (!blob) { showFallback(); return; }
       var file = new File([blob], filename, { type: 'image/png' });
+      pendingFile = file;
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file] }).then(function () {
           showToast('Shared \u2014 tap Save Image to put it in Photos.');
         }).catch(function (err) {
           if (err && err.name === 'AbortError') return; /* user dismissed the sheet */
-          legacyDownload();
+          showFallback();
         });
       } else {
-        legacyDownload();
+        showFallback();
       }
     }, 'image/png');
   }
