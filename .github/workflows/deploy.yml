@@ -21,5 +21,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # The artifact isn't always visible to deploy-pages the instant the
+      # upload finishes (four straight "Found 0 artifact(s)" flakes on
+      # 2026-11-30). Give it a minute to settle before deploying.
+      - name: Let the artifact settle
+        run: sleep 60
       - id: deployment
         uses: actions/deploy-pages@v4
