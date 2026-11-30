@@ -1,13 +1,13 @@
 window.WRAPPED_DATA = {
   "year": 2026,
-  "finished2026": 70,
-  "rated2026": 69,
-  "avgRating": 4.13,
-  "ratingSum": 285,
-  "fiveStarAllTime": 52,
-  "allTimeFinished": 149,
-  "tbr": 374,
-  "tbrUnique": 357,
+  "finished2026": 43,
+  "rated2026": 43,
+  "avgRating": 4.16,
+  "ratingSum": 178.75,
+  "fiveStarAllTime": 45,
+  "allTimeFinished": 120,
+  "tbr": 354,
+  "tbrUnique": 354,
   "dnf": [
     {
       "title": "The Troop",
@@ -25,23 +25,23 @@ window.WRAPPED_DATA = {
     },
     {
       "m": "Feb",
-      "n": 12
+      "n": 8
     },
     {
       "m": "Mar",
-      "n": 13
+      "n": 7
     },
     {
       "m": "Apr",
-      "n": 15
+      "n": 8
     },
     {
       "m": "May",
-      "n": 6
+      "n": 3
     },
     {
       "m": "Jun",
-      "n": 8
+      "n": 4
     },
     {
       "m": "Jul",
@@ -53,7 +53,7 @@ window.WRAPPED_DATA = {
     },
     {
       "m": "Sep",
-      "n": 6
+      "n": 4
     },
     {
       "m": "Oct",
@@ -61,52 +61,52 @@ window.WRAPPED_DATA = {
     },
     {
       "m": "Nov",
-      "n": 3
+      "n": 2
     }
   ],
   "bestMonth": {
-    "name": "March",
-    "avg": 4.37,
-    "n": 13
+    "name": "February",
+    "avg": 4.44,
+    "n": 8
   },
   "busiestMonth": {
-    "name": "April",
-    "n": 15
+    "name": "February",
+    "n": 8
   },
   "buckets": [
     {
       "label": "5 stars",
-      "n": 19
+      "n": 14
     },
     {
       "label": "4 to 4.5",
-      "n": 32
+      "n": 18
     },
     {
       "label": "3 to 3.75",
-      "n": 16
+      "n": 11
     },
     {
       "label": "Under 3",
-      "n": 2
+      "n": 0
     }
   ],
   "topAuthors": [
     {
       "name": "Ashley Antoinette",
-      "n": 14
+      "n": 7
     },
     {
       "name": "John Marrs",
-      "n": 5
+      "n": 3
     },
     {
       "name": "Suzanne Collins",
-      "n": 4
+      "n": 2
     },
     {
       "name": "Abby Jimenez",
-      "n": 4
+      "n": 2
     }
   ],
   "ethic": [
@@ -119,13 +119,13 @@ window.WRAPPED_DATA = {
     {
       "n": 2,
       "title": "Ethic 2",
-      "rating": 4.5,
+      "rating": 5,
       "cover": "ethic-2.jpg"
     },
     {
       "n": 3,
       "title": "Ethic 3",
-      "rating": 3.5,
+      "rating": 4,
       "cover": "ethic-3.jpg"
     },
     {
@@ -137,7 +137,7 @@ window.WRAPPED_DATA = {
     {
       "n": 5,
       "title": "Ethic 5",
-      "rating": 4.25,
+      "rating": 4,
       "cover": "ethic-5.jpg"
     },
     {
@@ -147,7 +147,7 @@ window.WRAPPED_DATA = {
       "cover": "ethic-6.jpg"
     }
   ],
-  "ethicAvg": 4.21,
+  "ethicAvg": 4.33,
   "fiveStar2026": [
     {
       "title": "Guess Again",

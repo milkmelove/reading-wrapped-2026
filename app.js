@@ -162,11 +162,15 @@
     var card = cards[idx];
     showToast('Saving card ' + (idx + 1) + '\u2026');
     html2canvas(card, { backgroundColor: null, scale: 2, useCORS: true }).then(function (canvas) {
-      var a = document.createElement('a');
-      a.download = 'vic-reads-wrapped-2026-card-' + (idx + 1) + '.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-      showToast('Card saved. Post it.');
+      if (typeof window.saveWrappedImage === 'function') {
+        window.saveWrappedImage(canvas, 'vic-reads-wrapped-2026-card-' + (idx + 1) + '.png');
+      } else {
+        var a = document.createElement('a');
+        a.download = 'vic-reads-wrapped-2026-card-' + (idx + 1) + '.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('Card saved. Post it.');
+      }
     }).catch(function () {
       showToast('Couldn\u2019t save — screenshot it instead.');
     });

@@ -94,14 +94,38 @@
     });
   }
 
-  function downloadCanvas(canvas, filename) {
-    var a = document.createElement('a');
-    a.download = filename;
-    a.href = canvas.toDataURL('image/png');
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+  /* Saves a rendered canvas as a PNG. On iPhone/iPad the share sheet is
+     the only route that lands the image in Photos: navigator.share with
+     a File opens the sheet, and "Save Image" writes straight to Photos.
+     Desktop and Android fall back to a plain download. */
+  function saveImage(canvas, filename) {
+    function legacyDownload() {
+      var a = document.createElement('a');
+      a.download = filename;
+      a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Card saved. Post it.');
+    }
+    if (!canvas.toBlob) { legacyDownload(); return; }
+    canvas.toBlob(function (blob) {
+      if (!blob) { legacyDownload(); return; }
+      var file = new File([blob], filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).then(function () {
+          showToast('Shared \u2014 tap Save Image to put it in Photos.');
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return; /* user dismissed the sheet */
+          legacyDownload();
+        });
+      } else {
+        legacyDownload();
+      }
+    }, 'image/png');
   }
+  /* Shared by app.js: the plain "Save card" button uses the same route. */
+  window.saveWrappedImage = saveImage;
 
   function doExport(fmtKey) {
     if (typeof html2canvas === 'undefined') {
@@ -113,8 +137,7 @@
     var n = parseInt(card.getAttribute('data-card') || '1', 10);
     showToast('Making your ' + fmt.label + ' card\u2026');
     renderExport(n, fmtKey).then(function (canvas) {
-      downloadCanvas(canvas, 'vic-reads-wrapped-2026-card-' + n + '-' + fmt.suffix + '.png');
-      showToast(fmt.label + ' card saved. Post it.');
+      saveImage(canvas, 'vic-reads-wrapped-2026-card-' + n + '-' + fmt.suffix + '.png');
     }).catch(function () {
       showToast('Couldn\u2019t save \u2014 screenshot it instead.');
     });
