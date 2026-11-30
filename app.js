@@ -152,9 +152,14 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
   });
 
-  // save current card as PNG
+  // save current card as PNG — at Instagram post size (4:5, 1080x1350),
+  // so it fits a portrait post without cropping.
   document.getElementById('saveBtn').addEventListener('click', function (e) {
     e.stopPropagation();
+    if (typeof window.exportWrappedCard === 'function') {
+      window.exportWrappedCard('post');
+      return;
+    }
     if (typeof html2canvas === 'undefined') {
       showToast('Image tool didn\u2019t load — screenshot it instead.');
       return;

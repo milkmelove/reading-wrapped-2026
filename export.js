@@ -208,6 +208,11 @@
     doExport('story');
   });
 
+  /* Shared by app.js: "Save card" now exports at the same 4:5 post size
+     (1080x1350) instead of the raw tall phone-shaped card, so every
+     saved image fits an Instagram portrait post without cropping. */
+  window.exportWrappedCard = doExport;
+
   /* Test hook: returns {width, height, dataUrl} for the rendered export. */
   window.__exportCard = function (idx, fmtKey) {
     return renderExport(idx, fmtKey).then(function (canvas) {
