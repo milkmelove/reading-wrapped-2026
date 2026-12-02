@@ -95,6 +95,7 @@
   function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add('show');
+    if (navigator.vibrate) navigator.vibrate(15);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
   }
@@ -109,14 +110,29 @@
     counter.textContent = (idx + 1) + ' / ' + total;
   }
 
-  function go(n) {
+  // card index (0-based) from the URL hash, e.g. #card-3 -> 2; null if none/invalid
+  function cardFromHash() {
+    var m = /^#card-(\d+)$/.exec(location.hash || '');
+    if (!m) return null;
+    var n = parseInt(m[1], 10) - 1;
+    if (isNaN(n)) return null;
+    return Math.max(0, Math.min(total - 1, n));
+  }
+
+  function go(n, fromHash) {
     var next = Math.max(0, Math.min(total - 1, n));
     if (next === idx && n !== 0) return;
+    var changed = next !== idx;
     cards[idx].classList.remove('active');
     idx = next;
     cards[idx].classList.add('active');
     cards[idx].scrollTop = 0;
     renderProgress();
+    // keep the card in the URL: back goes to the previous card, refresh keeps your place
+    if (changed && !fromHash) {
+      var h = '#card-' + (idx + 1);
+      if (location.hash !== h) history.pushState(null, '', h);
+    }
   }
   function next() { if (idx < total - 1) go(idx + 1); else showToast('That\u2019s the year. Hit \u201CRun it back\u201D to replay.'); }
   function prev() { if (idx > 0) go(idx - 1); }
@@ -180,6 +196,18 @@
       showToast('Couldn\u2019t save — screenshot it instead.');
     });
   });
+
+  // back/forward buttons + refresh: the hash is the source of truth.
+  // An empty or invalid hash means card 1 (the no-hash entry the app loads on).
+  window.addEventListener('hashchange', function () {
+    var n = cardFromHash();
+    if (n === null) n = 0;
+    if (n !== idx) go(n, true);
+  });
+
+  // deep link: open on the card the hash points at, if any
+  var start = cardFromHash();
+  if (start !== null) go(start, true);
 
   renderProgress();
 })();
