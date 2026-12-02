@@ -14,6 +14,7 @@
     if (!toast) return;
     toast.textContent = msg;
     toast.classList.add('show');
+    if (navigator.vibrate) navigator.vibrate(15);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
   }
